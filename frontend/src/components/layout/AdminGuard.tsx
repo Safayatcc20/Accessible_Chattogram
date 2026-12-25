@@ -45,7 +45,7 @@ export function AdminGuard({ children }: AdminGuardProps) {
             className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mx-auto mb-4"
             aria-hidden="true"
           >
-            <ShieldOff className="w-6 h-6 text-destructive" />
+            <ShieldOff className="w-6 h-6 text-destructive-text" />
           </div>
           <h1 className="text-lg font-bold text-foreground mb-2">Access denied</h1>
           <p className="text-sm text-muted-foreground mb-6">

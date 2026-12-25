@@ -116,14 +116,14 @@ export function PlaceCard({ place, compact = false, className }: PlaceCardProps)
           <div className="min-w-0">
             <Link
               to={`/places/${place.id}`}
-              className="font-semibold text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              className="font-semibold text-foreground hover:text-primary-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
             >
               {place.name}
             </Link>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
               <span className="text-xs text-muted-foreground">{categoryLabel(place.category)}</span>
               {place.isOpenNow !== undefined && (
-                <span className={cn('text-xs font-medium', place.isOpenNow ? 'text-accent' : 'text-muted-foreground')}>
+                <span className={cn('text-xs font-medium', place.isOpenNow ? 'text-accent-text' : 'text-muted-foreground')}>
                   {place.isOpenNow ? '● Open now' : '○ Closed'}
                 </span>
               )}

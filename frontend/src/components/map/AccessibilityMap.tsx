@@ -97,13 +97,13 @@ export function AccessibilityMap({
               <div className="p-1">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div>
-                    <h3 className="font-semibold text-sm text-gray-900">{place.name}</h3>
-                    <p className="text-xs text-gray-500 mt-0.5">{categoryLabel(place.category)}</p>
+                    <h3 className="font-semibold text-sm text-foreground">{place.name}</h3>
+                    <p className="text-xs text-muted-foreground mt-0.5">{categoryLabel(place.category)}</p>
                   </div>
                   <VerificationBadge status={place.verification.status} showIcon={false} />
                 </div>
-                <p className="text-xs text-gray-500 mb-2">{place.address}</p>
-                <div className="text-xs text-gray-500 mb-3">
+                <p className="text-xs text-muted-foreground mb-2">{place.address}</p>
+                <div className="text-xs text-muted-foreground mb-3">
                   Last verified: {getRelativeDate(place.verification.lastVerified)}
                 </div>
                 <Link

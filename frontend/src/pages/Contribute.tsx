@@ -417,6 +417,7 @@ export default function Contribute() {
     reset,
   } = useForm<ContributeFormData>({
     resolver: zodResolver(contributeSchema),
+    shouldFocusError: true,
     defaultValues: {
       wheelchairEntrance: false,
       ramp: false,
@@ -427,6 +428,8 @@ export default function Contribute() {
       audioAssistance: false,
     },
   })
+  const categoryRegistration = register('category')
+  const areaRegistration = register('area')
 
   const onSubmit = async (data: ContributeFormData) => {
     setIsSubmitting(true)
@@ -446,7 +449,7 @@ export default function Contribute() {
     return (
       <main id="main-content" className="container mx-auto px-4 py-16 max-w-lg text-center">
         <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-5">
-          <CheckCircle2 className="w-8 h-8 text-accent" aria-hidden="true" />
+          <CheckCircle2 className="w-8 h-8 text-accent-text" aria-hidden="true" />
         </div>
         <h1 className="text-2xl font-bold text-foreground mb-3">Contribution received</h1>
         <p className="text-muted-foreground mb-2 text-sm leading-relaxed">
@@ -482,7 +485,7 @@ export default function Contribute() {
           { Icon: FileText, label: 'Add missing features' },
         ].map(({ Icon, label }) => (
           <div key={label} className="border border-border rounded-lg p-3 text-center">
-            <Icon className="w-4 h-4 text-primary mx-auto mb-2" aria-hidden="true" />
+            <Icon className="w-4 h-4 text-primary-text mx-auto mb-2" aria-hidden="true" />
             <span className="text-xs text-muted-foreground">{label}</span>
           </div>
         ))}
@@ -494,34 +497,44 @@ export default function Contribute() {
         {/* Place Information */}
         <section aria-labelledby="place-info-heading" className="mb-8">
           <h2 id="place-info-heading" className="text-base font-semibold text-foreground mb-5 flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-primary" aria-hidden="true" />
+            <MapPin className="w-4 h-4 text-primary-text" aria-hidden="true" />
             Place Information
           </h2>
           <div className="space-y-4">
             <div>
               <Label htmlFor="placeName">
-                Place Name <span aria-label="required">*</span>
+                Place Name <span aria-hidden="true">*</span><span className="sr-only"> (required)</span>
               </Label>
               <Input
                 id="placeName"
                 {...register('placeName')}
+                required
                 placeholder="e.g. Chittagong Medical College Hospital"
                 className="mt-1"
                 aria-describedby={errors.placeName ? 'placeName-error' : undefined}
-                aria-invalid={!!errors.placeName}
+                aria-invalid={errors.placeName ? 'true' : undefined}
               />
               {errors.placeName && (
-                <p id="placeName-error" role="alert" className="text-xs text-destructive mt-1">{errors.placeName.message}</p>
+                <p id="placeName-error" className="text-xs text-destructive-text mt-1">{errors.placeName.message}</p>
               )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="category">
-                  Category <span aria-label="required">*</span>
+                  Category <span aria-hidden="true">*</span><span className="sr-only"> (required)</span>
                 </Label>
-                <Select onValueChange={v => setValue('category', v)}>
-                  <SelectTrigger id="category" className="mt-1" aria-describedby={errors.category ? 'category-error' : undefined}>
+                <Select onValueChange={v => setValue('category', v, { shouldDirty: true, shouldTouch: true, shouldValidate: true })}>
+                  <SelectTrigger
+                    id="category"
+                    name={categoryRegistration.name}
+                    ref={categoryRegistration.ref}
+                    onBlur={categoryRegistration.onBlur}
+                    className="mt-1"
+                    aria-required="true"
+                    aria-describedby={errors.category ? 'category-error' : undefined}
+                    aria-invalid={errors.category ? 'true' : undefined}
+                  >
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
                   <SelectContent>
@@ -531,16 +544,25 @@ export default function Contribute() {
                   </SelectContent>
                 </Select>
                 {errors.category && (
-                  <p id="category-error" role="alert" className="text-xs text-destructive mt-1">{errors.category.message}</p>
+                  <p id="category-error" className="text-xs text-destructive-text mt-1">{errors.category.message}</p>
                 )}
               </div>
 
               <div>
                 <Label htmlFor="area">
-                  Area <span aria-label="required">*</span>
+                  Area <span aria-hidden="true">*</span><span className="sr-only"> (required)</span>
                 </Label>
-                <Select onValueChange={v => setValue('area', v)}>
-                  <SelectTrigger id="area" className="mt-1">
+                <Select onValueChange={v => setValue('area', v, { shouldDirty: true, shouldTouch: true, shouldValidate: true })}>
+                  <SelectTrigger
+                    id="area"
+                    name={areaRegistration.name}
+                    ref={areaRegistration.ref}
+                    onBlur={areaRegistration.onBlur}
+                    className="mt-1"
+                    aria-required="true"
+                    aria-describedby={errors.area ? 'area-error' : undefined}
+                    aria-invalid={errors.area ? 'true' : undefined}
+                  >
                     <SelectValue placeholder="Select area" />
                   </SelectTrigger>
                   <SelectContent>
@@ -550,24 +572,26 @@ export default function Contribute() {
                   </SelectContent>
                 </Select>
                 {errors.area && (
-                  <p role="alert" className="text-xs text-destructive mt-1">{errors.area.message}</p>
+                  <p id="area-error" className="text-xs text-destructive-text mt-1">{errors.area.message}</p>
                 )}
               </div>
             </div>
 
             <div>
               <Label htmlFor="address">
-                Address <span aria-label="required">*</span>
+                Address <span aria-hidden="true">*</span><span className="sr-only"> (required)</span>
               </Label>
               <Input
                 id="address"
                 {...register('address')}
+                required
                 placeholder="Street address or landmark description"
                 className="mt-1"
-                aria-invalid={!!errors.address}
+                aria-describedby={errors.address ? 'address-error' : undefined}
+                aria-invalid={errors.address ? 'true' : undefined}
               />
               {errors.address && (
-                <p role="alert" className="text-xs text-destructive mt-1">{errors.address.message}</p>
+                <p id="address-error" className="text-xs text-destructive-text mt-1">{errors.address.message}</p>
               )}
             </div>
 
@@ -578,9 +602,17 @@ export default function Contribute() {
               </div>
               <div>
                 <Label htmlFor="website">Website (optional)</Label>
-                <Input id="website" {...register('website')} placeholder="https://..." className="mt-1" type="url" />
+                <Input
+                  id="website"
+                  {...register('website')}
+                  placeholder="https://..."
+                  className="mt-1"
+                  type="url"
+                  aria-describedby={errors.website ? 'website-error' : undefined}
+                  aria-invalid={errors.website ? 'true' : undefined}
+                />
                 {errors.website && (
-                  <p role="alert" className="text-xs text-destructive mt-1">{errors.website.message}</p>
+                  <p id="website-error" className="text-xs text-destructive-text mt-1">{errors.website.message}</p>
                 )}
               </div>
             </div>
@@ -658,9 +690,17 @@ export default function Contribute() {
             </div>
             <div>
               <Label htmlFor="reporterEmail">Email</Label>
-              <Input id="reporterEmail" {...register('reporterEmail')} placeholder="your@email.com" type="email" className="mt-1" />
+                <Input
+                  id="reporterEmail"
+                  {...register('reporterEmail')}
+                  placeholder="your@email.com"
+                  type="email"
+                  className="mt-1"
+                  aria-describedby={errors.reporterEmail ? 'reporterEmail-error' : undefined}
+                  aria-invalid={errors.reporterEmail ? 'true' : undefined}
+                />
               {errors.reporterEmail && (
-                <p role="alert" className="text-xs text-destructive mt-1">{errors.reporterEmail.message}</p>
+                  <p id="reporterEmail-error" className="text-xs text-destructive-text mt-1">{errors.reporterEmail.message}</p>
               )}
             </div>
           </div>

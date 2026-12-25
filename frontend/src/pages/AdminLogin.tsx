@@ -62,7 +62,7 @@ export default function AdminLogin() {
             className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4"
             aria-hidden="true"
           >
-            <Shield className="w-6 h-6 text-primary" />
+            <Shield className="w-6 h-6 text-primary-text" />
           </div>
           <h1 className="text-xl font-bold text-foreground">Admin Sign-in</h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -109,7 +109,7 @@ export default function AdminLogin() {
             {error && (
               <p
                 role="alert"
-                className="text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-md px-3 py-2"
+                className="text-sm text-destructive-text bg-destructive/10 border border-destructive/20 rounded-md px-3 py-2"
               >
                 {error}
               </p>

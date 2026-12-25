@@ -81,11 +81,11 @@ export default function VerifyPlace() {
   }
 
   if (isLoading) return <main className="container mx-auto max-w-2xl px-4 py-10"><Skeleton className="mb-4 h-8 w-64" /><Skeleton className="h-80 w-full" /></main>
-  if (isError || !place) return <main className="container mx-auto max-w-xl px-4 py-16 text-center"><AlertCircle className="mx-auto mb-4 h-10 w-10 text-destructive" /><h1 className="mb-2 text-xl font-semibold">Place not found</h1><Button asChild variant="outline"><Link to="/explore">Back to Explore</Link></Button></main>
+  if (isError || !place) return <main className="container mx-auto max-w-xl px-4 py-16 text-center"><AlertCircle className="mx-auto mb-4 h-10 w-10 text-destructive-text" /><h1 className="mb-2 text-xl font-semibold">Place not found</h1><Button asChild variant="outline"><Link to="/explore">Back to Explore</Link></Button></main>
 
   if (submitted) return (
     <main id="main-content" className="container mx-auto max-w-lg px-4 py-16 text-center">
-      <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-accent" aria-hidden="true" />
+      <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-accent-text" aria-hidden="true" />
       <h1 className="mb-3 text-2xl font-bold">Verification submitted</h1>
       <p className="mb-8 text-sm text-muted-foreground">Your confirmation for {place.name} is pending admin review. It will not change the public information until approved.</p>
       <Button onClick={() => navigate(`/places/${place.id}`)}>Back to place</Button>
@@ -115,11 +115,19 @@ export default function VerifyPlace() {
         <Separator />
         <div>
           <Label htmlFor="verification-notes">Observations (optional)</Label>
-          <Textarea id="verification-notes" {...register('notes')} maxLength={2000} placeholder="For example, where the ramp is or when you visited." className="mt-2 min-h-24" aria-invalid={Boolean(errors.notes)} />
-          {errors.notes && <p role="alert" className="mt-1 text-xs text-destructive">{errors.notes.message}</p>}
+          <Textarea
+            id="verification-notes"
+            {...register('notes')}
+            maxLength={2000}
+            placeholder="For example, where the ramp is or when you visited."
+            className="mt-2 min-h-24"
+            aria-invalid={errors.notes ? 'true' : undefined}
+            aria-describedby={errors.notes ? 'verification-notes-error' : undefined}
+          />
+          {errors.notes && <p id="verification-notes-error" className="mt-1 text-xs text-destructive-text">{errors.notes.message}</p>}
         </div>
         <p className="text-xs text-muted-foreground">No email or name is collected by this form. If you are signed in, your Firebase user ID (UID) may be stored with the request and visible to authorized administrators. Requests are reviewed before any confirmation is counted. This is not a complete accessibility assessment.</p>
-        {submitError && <p role="alert" className="flex items-center gap-2 text-sm text-destructive"><AlertCircle className="h-4 w-4" />{submitError}</p>}
+        {submitError && <p role="alert" className="flex items-center gap-2 text-sm text-destructive-text"><AlertCircle className="h-4 w-4" />{submitError}</p>}
         <Button type="submit" className="w-full gap-2" disabled={isSubmitting}>
           <ShieldCheck className="h-4 w-4" />{isSubmitting ? 'Submitting…' : 'Submit verification'}
         </Button>

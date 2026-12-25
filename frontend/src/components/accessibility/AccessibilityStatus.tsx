@@ -15,7 +15,7 @@ export function AccessibilityStatus({ value, label, className, size = 'md' }: Ac
     return (
       <div className={cn('flex items-center gap-2', className)}>
         <CheckCircle2
-          className={cn(isLarge ? 'w-5 h-5' : 'w-4 h-4', 'text-accent shrink-0')}
+          className={cn(isLarge ? 'w-5 h-5' : 'w-4 h-4', 'text-accent-text shrink-0')}
           aria-hidden="true"
         />
         <span className={cn(isLarge ? 'text-sm' : 'text-xs', 'text-foreground')}>
@@ -30,7 +30,7 @@ export function AccessibilityStatus({ value, label, className, size = 'md' }: Ac
     return (
       <div className={cn('flex items-center gap-2', className)}>
         <XCircle
-          className={cn(isLarge ? 'w-5 h-5' : 'w-4 h-4', 'text-destructive/70 shrink-0')}
+          className={cn(isLarge ? 'w-5 h-5' : 'w-4 h-4', 'text-destructive-text/70 shrink-0')}
           aria-hidden="true"
         />
         <span className={cn(isLarge ? 'text-sm' : 'text-xs', 'text-muted-foreground line-through')}>

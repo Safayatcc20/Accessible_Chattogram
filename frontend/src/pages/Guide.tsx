@@ -139,7 +139,7 @@ export default function Guide() {
         </p>
 
         <div className="mt-5 p-4 border border-border bg-secondary/40 rounded-lg flex items-start gap-3">
-          <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+          <Info className="w-4 h-4 text-primary-text shrink-0 mt-0.5" aria-hidden="true" />
           <p className="text-sm text-muted-foreground leading-relaxed">
             On this platform, we mark each feature as <strong className="text-foreground">available ✓</strong>, <strong className="text-foreground">not available ✗</strong>, or <strong className="text-foreground">information unavailable ?</strong>. The last one is important — "unknown" is not the same as "no". We never assume a feature is absent just because we have no data.
           </p>
@@ -165,7 +165,7 @@ export default function Guide() {
         </p>
         <a
           href="/contribute"
-          className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+          className="inline-flex items-center gap-2 text-sm font-medium text-primary-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
         >
           Contribute accessibility information →
         </a>

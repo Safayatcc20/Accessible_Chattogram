@@ -32,18 +32,18 @@ export default function Home() {
   }
 
   return (
-    <div>
+    <main id="main-content">
       {/* Hero */}
       <section className="border-b border-border bg-background" aria-labelledby="hero-heading">
         <div className="container mx-auto px-4 py-16 md:py-24 max-w-4xl">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-primary bg-primary/8 border border-primary/20 rounded-full px-3 py-1 mb-6">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-primary-text bg-primary/8 border border-primary/20 rounded-full px-3 py-1 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
               Community-driven · Open Data · Chattogram
             </div>
             <h1 id="hero-heading" className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground leading-tight mb-6">
               Making Chattogram<br />
-              <span className="text-primary">More Accessible</span>
+              <span className="text-primary-text">More Accessible</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Find, verify, and share accessibility information about places across Chattogram. Community-driven data you can trust.
@@ -71,7 +71,7 @@ export default function Home() {
                   key={q}
                   type="button"
                   onClick={() => { setQuery(q); navigate(`/explore?q=${encodeURIComponent(q)}`) }}
-                  className="text-xs text-muted-foreground hover:text-primary bg-secondary rounded-full px-3 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="text-xs text-muted-foreground hover:text-primary-text bg-secondary rounded-full px-3 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {q}
                 </button>
@@ -132,7 +132,7 @@ export default function Home() {
             {STATS_CONFIG.map(({ key, label, Icon, suffix }) => (
               <div key={key} className="text-center">
                 <div className="w-10 h-10 rounded-lg bg-primary/8 flex items-center justify-center mx-auto mb-3" aria-hidden="true">
-                  <Icon className="w-5 h-5 text-primary" />
+                  <Icon className="w-5 h-5 text-primary-text" />
                 </div>
                 {statsLoading ? (
                   <Skeleton className="h-8 w-20 mx-auto mb-1" />
@@ -187,7 +187,7 @@ export default function Home() {
                 <Link
                   to={step.link}
                   className={cn(
-                    'text-sm font-medium text-primary hover:underline inline-flex items-center gap-1',
+                    'text-sm font-medium text-primary-text hover:underline inline-flex items-center gap-1',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm'
                   )}
                 >
@@ -205,7 +205,7 @@ export default function Home() {
         <div className="container mx-auto px-4 py-12 text-center max-w-2xl">
           <Users className="w-8 h-8 mx-auto mb-4 opacity-80" aria-hidden="true" />
           <h2 id="cta-heading" className="text-2xl font-bold mb-3">Join the community effort</h2>
-          <p className="text-primary-foreground/80 mb-6 text-sm leading-relaxed">
+          <p className="text-primary-foreground/80 dark:text-primary-foreground mb-6 text-sm leading-relaxed">
             Every contribution — a verified ramp, a confirmed accessible toilet, a corrected address — makes Chattogram more navigable for people with disabilities.
           </p>
           <Button asChild variant="secondary" size="lg">
@@ -213,7 +213,7 @@ export default function Home() {
           </Button>
         </div>
       </section>
-    </div>
+    </main>
   )
 }
 

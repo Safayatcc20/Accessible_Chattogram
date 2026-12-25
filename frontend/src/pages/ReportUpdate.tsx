@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AlertCircle, ArrowLeft, CheckCircle2, Flag } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -39,21 +39,29 @@ export default function ReportUpdate() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const [fieldErrors, setFieldErrors] = useState<{ fields?: string; description?: string }>({})
+  const firstReportFieldRef = useRef<HTMLInputElement>(null)
+  const descriptionRef = useRef<HTMLTextAreaElement>(null)
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!place || isSubmitting) return
     const trimmedDescription = description.trim()
     if (fields.length === 0) {
-      setSubmitError('Select at least one detail this report is about.')
+      setFieldErrors({ fields: 'Select at least one detail this report is about.' })
+      setSubmitError('')
+      requestAnimationFrame(() => firstReportFieldRef.current?.focus())
       return
     }
     if (!trimmedDescription || trimmedDescription.length > 2000) {
-      setSubmitError('Describe what appears incorrect or outdated (up to 2,000 characters).')
+      setFieldErrors({ description: 'Describe what appears incorrect or outdated (up to 2,000 characters).' })
+      setSubmitError('')
+      requestAnimationFrame(() => descriptionRef.current?.focus())
       return
     }
 
     setIsSubmitting(true)
+    setFieldErrors({})
     setSubmitError('')
     try {
       await submitReport({ placeId: place.id, category, fields, description: trimmedDescription })
@@ -68,11 +76,11 @@ export default function ReportUpdate() {
   }
 
   if (isLoading) return <main className="container mx-auto max-w-2xl px-4 py-10"><Skeleton className="mb-4 h-8 w-64" /><Skeleton className="h-80 w-full" /></main>
-  if (isError || !place) return <main id="main-content" className="container mx-auto max-w-xl px-4 py-16 text-center"><AlertCircle className="mx-auto mb-4 h-10 w-10 text-destructive" aria-hidden="true" /><h1 className="mb-2 text-xl font-semibold">Place not found</h1><p className="mb-6 text-sm text-muted-foreground">This place may have been removed or the link is incorrect.</p><Button asChild variant="outline"><Link to="/explore">Back to Explore</Link></Button></main>
+  if (isError || !place) return <main id="main-content" className="container mx-auto max-w-xl px-4 py-16 text-center"><AlertCircle className="mx-auto mb-4 h-10 w-10 text-destructive-text" aria-hidden="true" /><h1 className="mb-2 text-xl font-semibold">Place not found</h1><p className="mb-6 text-sm text-muted-foreground">This place may have been removed or the link is incorrect.</p><Button asChild variant="outline"><Link to="/explore">Back to Explore</Link></Button></main>
 
   if (submitted) return (
     <main id="main-content" className="container mx-auto max-w-lg px-4 py-16 text-center">
-      <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-accent" aria-hidden="true" />
+      <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-accent-text" aria-hidden="true" />
       <h1 className="mb-3 text-2xl font-bold">Report submitted</h1>
       <p className="mb-8 text-sm text-muted-foreground">Your report about {place.name} is saved for admin review. Submitting it did not change the place information.</p>
       <Button onClick={() => navigate(`/places/${place.id}`)}>Back to place</Button>
@@ -96,6 +104,7 @@ export default function ReportUpdate() {
             onChange={event => {
               setCategory(event.target.value as PlaceReportCategory)
               setFields([])
+              setFieldErrors({})
               setSubmitError('')
             }}
             className="mt-2 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -105,8 +114,12 @@ export default function ReportUpdate() {
           </select>
         </div>
 
-        <fieldset>
-          <legend className="mb-3 text-sm font-medium">Which details should we check?</legend>
+        <fieldset
+          aria-describedby={fieldErrors.fields ? 'report-fields-error' : undefined}
+          aria-invalid={fieldErrors.fields ? 'true' : undefined}
+        >
+          <legend className="mb-3 text-sm font-medium">Which details should we check? <span className="text-muted-foreground">(select at least one)</span></legend>
+          {fieldErrors.fields && <p id="report-fields-error" className="mb-3 text-sm text-destructive-text">{fieldErrors.fields}</p>}
           <div className="space-y-3">
             {REPORT_FIELDS[category].map(field => {
               const checked = fields.includes(field.value)
@@ -115,10 +128,17 @@ export default function ReportUpdate() {
                   <input
                     id={`report-field-${field.value}`}
                     type="checkbox"
+                    ref={field.value === REPORT_FIELDS[category][0].value ? firstReportFieldRef : undefined}
                     checked={checked}
-                    onChange={event => setFields(current => event.target.checked
-                      ? [...current, field.value]
-                      : current.filter(value => value !== field.value))}
+                    onChange={event => {
+                      const nextFields = event.target.checked
+                        ? [...fields, field.value]
+                        : fields.filter(value => value !== field.value)
+                      setFields(nextFields)
+                      if (nextFields.length > 0) {
+                        setFieldErrors(current => ({ ...current, fields: undefined }))
+                      }
+                    }}
                     className="h-4 w-4 rounded border-input accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   />
                   <Label htmlFor={`report-field-${field.value}`} className="cursor-pointer font-normal">{field.label}</Label>
@@ -133,17 +153,27 @@ export default function ReportUpdate() {
           <Textarea
             id="report-description"
             value={description}
-            onChange={event => setDescription(event.target.value)}
+            ref={descriptionRef}
+            required
+            onChange={event => {
+              const nextDescription = event.target.value
+              setDescription(nextDescription)
+              if (nextDescription.trim() && nextDescription.length <= 2000) {
+                setFieldErrors(current => ({ ...current, description: undefined }))
+              }
+            }}
             maxLength={2000}
             placeholder="Describe what you observed and, if known, what information should be checked."
             className="mt-2 min-h-32"
-            aria-invalid={Boolean(submitError && description.trim().length === 0)}
+            aria-invalid={fieldErrors.description ? 'true' : undefined}
+            aria-describedby={fieldErrors.description ? 'report-description-error' : undefined}
           />
+          {fieldErrors.description && <p id="report-description-error" className="mt-1 text-sm text-destructive-text">{fieldErrors.description}</p>}
           <p className="mt-1 text-right text-xs text-muted-foreground">{description.length}/2000</p>
         </div>
 
         <p className="text-xs text-muted-foreground">Reports are visible to authorized administrators for review. If you are signed in, your Firebase user ID may be included. Submitting a report does not change the place information.</p>
-        {submitError && <p role="alert" className="flex items-center gap-2 text-sm text-destructive"><AlertCircle className="h-4 w-4" aria-hidden="true" />{submitError}</p>}
+        {submitError && <p role="alert" className="flex items-center gap-2 text-sm text-destructive-text"><AlertCircle className="h-4 w-4" aria-hidden="true" />{submitError}</p>}
         <Button type="submit" className="w-full gap-2" disabled={isSubmitting}>
           <Flag className="h-4 w-4" aria-hidden="true" />{isSubmitting ? 'Submitting…' : 'Submit report'}
         </Button>

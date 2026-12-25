@@ -257,7 +257,7 @@ function ApproveDialog({ contribution, onClose }: ApproveDialogProps) {
           {/* Latitude */}
           <div className="space-y-1.5">
             <Label htmlFor="approve-lat">
-              Latitude <span aria-hidden="true" className="text-destructive">*</span>
+              Latitude <span aria-hidden="true" className="text-destructive-text">*</span>
             </Label>
             <Input
               id="approve-lat"
@@ -274,7 +274,7 @@ function ApproveDialog({ contribution, onClose }: ApproveDialogProps) {
               aria-describedby={fieldErrors.lat ? 'approve-lat-error' : undefined}
             />
             {fieldErrors.lat && (
-              <p id="approve-lat-error" className="text-xs text-destructive" role="alert">
+              <p id="approve-lat-error" className="text-xs text-destructive-text" role="alert">
                 {fieldErrors.lat}
               </p>
             )}
@@ -283,7 +283,7 @@ function ApproveDialog({ contribution, onClose }: ApproveDialogProps) {
           {/* Longitude */}
           <div className="space-y-1.5">
             <Label htmlFor="approve-lng">
-              Longitude <span aria-hidden="true" className="text-destructive">*</span>
+              Longitude <span aria-hidden="true" className="text-destructive-text">*</span>
             </Label>
             <Input
               id="approve-lng"
@@ -300,7 +300,7 @@ function ApproveDialog({ contribution, onClose }: ApproveDialogProps) {
               aria-describedby={fieldErrors.lng ? 'approve-lng-error' : undefined}
             />
             {fieldErrors.lng && (
-              <p id="approve-lng-error" className="text-xs text-destructive" role="alert">
+              <p id="approve-lng-error" className="text-xs text-destructive-text" role="alert">
                 {fieldErrors.lng}
               </p>
             )}
@@ -312,8 +312,8 @@ function ApproveDialog({ contribution, onClose }: ApproveDialogProps) {
           {/* Firestore error */}
           {approveMut.isError && (
             <div className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2">
-              <AlertCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="text-xs text-destructive" role="alert">
+              <AlertCircle className="w-4 h-4 text-destructive-text shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="text-xs text-destructive-text" role="alert">
                 {describeError(approveMut.error)}
               </p>
             </div>
@@ -403,8 +403,8 @@ function RejectDialog({ contribution, onClose }: RejectDialogProps) {
         {/* Firestore error */}
         {rejectMut.isError && (
           <div className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 mt-2">
-            <AlertCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-xs text-destructive" role="alert">
+            <AlertCircle className="w-4 h-4 text-destructive-text shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-xs text-destructive-text" role="alert">
               {describeError(rejectMut.error)}
             </p>
           </div>
@@ -511,7 +511,7 @@ function ContributionCard({ c, onApprove, onReject }: ContributionCardProps) {
                 href={c.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-primary hover:underline flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                className="text-sm text-primary-text hover:underline flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
               >
                 <Globe className="w-3.5 h-3.5" aria-hidden="true" />
                 {c.website}
@@ -532,7 +532,7 @@ function ContributionCard({ c, onApprove, onReject }: ContributionCardProps) {
               <div key={key as string} className="flex items-center gap-2 text-sm">
                 {value ? (
                   <CheckCircle2
-                    className="w-4 h-4 text-accent shrink-0"
+                    className="w-4 h-4 text-accent-text shrink-0"
                     aria-hidden="true"
                   />
                 ) : (
@@ -602,7 +602,7 @@ function ContributionCard({ c, onApprove, onReject }: ContributionCardProps) {
           <Button
             size="sm"
             variant="outline"
-            className="gap-1.5 text-destructive hover:text-destructive hover:bg-destructive/10 border-destructive/30"
+            className="gap-1.5 text-destructive-text hover:text-destructive-text hover:bg-destructive/10 border-destructive/30"
             onClick={() => onReject(c)}
           >
             <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -704,7 +704,7 @@ export default function AdminDashboard() {
             className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center"
             aria-hidden="true"
           >
-            <Shield className="w-5 h-5 text-primary" />
+            <Shield className="w-5 h-5 text-primary-text" />
           </div>
           <div>
             <h1 className="text-xl font-bold text-foreground">Admin Dashboard</h1>
@@ -732,7 +732,7 @@ export default function AdminDashboard() {
           {!placeReportsQuery.isLoading && !placeReportsQuery.isError && <span className="text-xs text-muted-foreground">{placeReportsQuery.data?.length ?? 0} awaiting review</span>}
         </div>
         {placeReportsQuery.isLoading && <div className="space-y-3"><Skeleton className="h-40 w-full" /><Skeleton className="h-40 w-full" /></div>}
-        {placeReportsQuery.isError && <p role="alert" className="rounded-lg border border-destructive/30 p-4 text-sm text-destructive">Could not load place update reports. Confirm admin access and the reports Firestore index.</p>}
+        {placeReportsQuery.isError && <p role="alert" className="rounded-lg border border-destructive/30 p-4 text-sm text-destructive-text">Could not load place update reports. Confirm admin access and the reports Firestore index.</p>}
         {!placeReportsQuery.isLoading && !placeReportsQuery.isError && placeReportsQuery.data?.length === 0 && <p className="rounded-lg border border-border p-5 text-sm text-muted-foreground">No pending place update reports.</p>}
         <div className="space-y-3">
           {placeReportsQuery.data?.map(report => (
@@ -752,7 +752,7 @@ export default function AdminDashboard() {
           {!placeReportsHistoryQuery.isLoading && !placeReportsHistoryQuery.isError && <span className="text-xs text-muted-foreground">Latest {placeReportsHistoryQuery.data?.length ?? 0}</span>}
         </div>
         {placeReportsHistoryQuery.isLoading && <Skeleton className="h-20 w-full" />}
-        {placeReportsHistoryQuery.isError && <p role="alert" className="rounded-lg border border-destructive/30 p-4 text-sm text-destructive">Could not load reviewed report history. Check the reports index and admin permissions.</p>}
+        {placeReportsHistoryQuery.isError && <p role="alert" className="rounded-lg border border-destructive/30 p-4 text-sm text-destructive-text">Could not load reviewed report history. Check the reports index and admin permissions.</p>}
         {!placeReportsHistoryQuery.isLoading && !placeReportsHistoryQuery.isError && placeReportsHistoryQuery.data?.length === 0 && <p className="rounded-lg border border-border p-5 text-sm text-muted-foreground">No reviewed place update reports yet.</p>}
         <div className="space-y-2">
           {placeReportsHistoryQuery.data?.map(report => (
@@ -774,7 +774,7 @@ export default function AdminDashboard() {
           {!verificationQuery.isLoading && !verificationQuery.isError && <span className="text-xs text-muted-foreground">{verificationQuery.data?.length ?? 0} awaiting review</span>}
         </div>
         {verificationQuery.isLoading && <div className="space-y-3"><Skeleton className="h-28 w-full" /><Skeleton className="h-28 w-full" /></div>}
-        {verificationQuery.isError && <p role="alert" className="rounded-lg border border-destructive/30 p-4 text-sm text-destructive">Could not load verification requests. Confirm the verificationRequests rules are deployed and any required Firestore index is available.</p>}
+        {verificationQuery.isError && <p role="alert" className="rounded-lg border border-destructive/30 p-4 text-sm text-destructive-text">Could not load verification requests. Confirm the verificationRequests rules are deployed and any required Firestore index is available.</p>}
         {!verificationQuery.isLoading && !verificationQuery.isError && verificationQuery.data?.length === 0 && <p className="rounded-lg border border-border p-5 text-sm text-muted-foreground">No pending verification requests.</p>}
         <div className="space-y-3">
           {verificationQuery.data?.map(request => (
@@ -789,7 +789,7 @@ export default function AdminDashboard() {
           {!verificationHistoryQuery.isLoading && !verificationHistoryQuery.isError && <span className="text-xs text-muted-foreground">Latest {verificationHistoryQuery.data?.length ?? 0}</span>}
         </div>
         {verificationHistoryQuery.isLoading && <Skeleton className="h-20 w-full" />}
-        {verificationHistoryQuery.isError && <p role="alert" className="rounded-lg border border-destructive/30 p-4 text-sm text-destructive">Could not load reviewed verification history. Check the Firestore index and admin permissions.</p>}
+        {verificationHistoryQuery.isError && <p role="alert" className="rounded-lg border border-destructive/30 p-4 text-sm text-destructive-text">Could not load reviewed verification history. Check the Firestore index and admin permissions.</p>}
         {!verificationHistoryQuery.isLoading && !verificationHistoryQuery.isError && verificationHistoryQuery.data?.length === 0 && <p className="rounded-lg border border-border p-5 text-sm text-muted-foreground">No reviewed verification requests yet.</p>}
         <div className="space-y-2">
           {verificationHistoryQuery.data?.map(request => (
@@ -846,7 +846,7 @@ export default function AdminDashboard() {
       {isError && (
         <div className="border border-destructive/30 bg-destructive/5 rounded-lg p-6 flex items-start gap-3">
           <AlertCircle
-            className="w-5 h-5 text-destructive shrink-0 mt-0.5"
+            className="w-5 h-5 text-destructive-text shrink-0 mt-0.5"
             aria-hidden="true"
           />
           <div>
@@ -1041,8 +1041,8 @@ function PlaceReportCard({ report, busy, onReview }: {
       <p className="mb-3 text-xs text-muted-foreground">{report.reporterUid ? `Reporter UID: ${report.reporterUid}` : 'Submitted without a signed-in UID'}</p>
 
       {placeQuery.isLoading && <Skeleton className="mb-3 h-20 w-full" />}
-      {placeQuery.isError && <p role="alert" className="mb-3 text-sm text-destructive">Could not load current place values for this report.</p>}
-      {!placeQuery.isLoading && !placeQuery.isError && !place && <p role="alert" className="mb-3 text-sm text-destructive">The associated place no longer exists. This report can be rejected with a reason.</p>}
+      {placeQuery.isError && <p role="alert" className="mb-3 text-sm text-destructive-text">Could not load current place values for this report.</p>}
+      {!placeQuery.isLoading && !placeQuery.isError && !place && <p role="alert" className="mb-3 text-sm text-destructive-text">The associated place no longer exists. This report can be rejected with a reason.</p>}
       {place && (
         <div className="mb-4 space-y-3 rounded-md border border-border p-3">
           <p className="text-xs font-semibold">Current values and admin-approved replacements</p>
@@ -1092,10 +1092,10 @@ function PlaceReportCard({ report, busy, onReview }: {
         </div>
       )}
 
-      {validationError && <p role="alert" className="mb-3 text-sm text-destructive">{validationError}</p>}
+      {validationError && <p role="alert" className="mb-3 text-sm text-destructive-text">{validationError}</p>}
       <div className="flex flex-wrap gap-2">
         <Button size="sm" disabled={busy || !place || placeQuery.isLoading || placeQuery.isError} onClick={openApproval}>{busy ? 'Saving…' : 'Approve and apply changes'}</Button>
-        <Button size="sm" variant="outline" disabled={busy} className="text-destructive" onClick={() => { setValidationError(''); setDialogDecision('rejected') }}>Reject</Button>
+        <Button size="sm" variant="outline" disabled={busy} className="text-destructive-text" onClick={() => { setValidationError(''); setDialogDecision('rejected') }}>Reject</Button>
       </div>
 
       <Dialog open={dialogDecision !== null} onOpenChange={open => { if (!open && !busy) setDialogDecision(null) }}>
@@ -1110,7 +1110,7 @@ function PlaceReportCard({ report, busy, onReview }: {
           </DialogHeader>
           {dialogDecision === 'approved' && <ul className="space-y-1 text-sm">{report.fields.map(field => <li key={field}><span className="font-medium">{PLACE_REPORT_FIELD_LABELS[field]}: </span>{displayPlaceReportValue(getValidatedChanges()?.[field] ?? null)}</li>)}</ul>}
           {dialogDecision === 'rejected' && <div><Label htmlFor={`report-rejection-reason-${report.id}`}>Rejection reason</Label><Textarea id={`report-rejection-reason-${report.id}`} value={rejectionReason} onChange={event => setRejectionReason(event.target.value)} maxLength={1000} className="mt-2" placeholder="Explain why the report is being rejected." /><p className="mt-1 text-right text-xs text-muted-foreground">{rejectionReason.length}/1000</p></div>}
-          {validationError && <p role="alert" className="text-sm text-destructive">{validationError}</p>}
+          {validationError && <p role="alert" className="text-sm text-destructive-text">{validationError}</p>}
           <DialogFooter>
             <Button type="button" variant="outline" disabled={busy} onClick={() => setDialogDecision(null)}>Cancel</Button>
             <Button type="button" variant={dialogDecision === 'rejected' ? 'destructive' : 'default'} disabled={busy || (dialogDecision === 'rejected' && !rejectionReason.trim())} onClick={() => void confirmReview()}>{busy ? 'Saving…' : dialogDecision === 'approved' ? 'Confirm and apply' : 'Confirm rejection'}</Button>
@@ -1136,7 +1136,7 @@ function VerificationRequestCard({ request, busy, onReview }: { request: Verific
       <p className="mb-3 text-xs text-muted-foreground">{request.submitterUid ? `Submitted by signed-in user ${request.submitterUid}` : 'Submitted anonymously'}</p>
       <div className="flex gap-2">
         <Button size="sm" disabled={busy} onClick={() => onReview('approved')}>{busy ? 'Saving…' : 'Approve verification'}</Button>
-        <Button size="sm" variant="outline" disabled={busy} className="text-destructive" onClick={() => onReview('rejected')}>Reject</Button>
+        <Button size="sm" variant="outline" disabled={busy} className="text-destructive-text" onClick={() => onReview('rejected')}>Reject</Button>
       </div>
     </article>
   )

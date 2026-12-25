@@ -70,7 +70,7 @@ export default function PlaceDetails() {
           </span>
           <Badge variant="outline" className="font-normal">{categoryLabel(place.category)}</Badge>
           {place.isOpenNow !== undefined && (
-            <span className={place.isOpenNow ? 'text-accent font-medium' : 'text-muted-foreground'}>
+            <span className={place.isOpenNow ? 'text-accent-text font-medium' : 'text-muted-foreground'}>
               {place.isOpenNow ? '● Open now' : '○ Closed'}
             </span>
           )}
@@ -83,13 +83,13 @@ export default function PlaceDetails() {
         {/* Contact */}
         <div className="flex flex-wrap gap-3 mt-4">
           {place.phone && (
-            <a href={`tel:${place.phone}`} className="inline-flex items-center gap-1.5 text-sm text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
+            <a href={`tel:${place.phone}`} className="inline-flex items-center gap-1.5 text-sm text-foreground hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
               <Phone className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
               {place.phone}
             </a>
           )}
           {place.website && (
-            <a href={place.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
+            <a href={place.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-foreground hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">
               <Globe className="w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
               Website
             </a>
@@ -275,7 +275,7 @@ function DetailSection({
   return (
     <section aria-labelledby={`section-${id}`}>
       <h3 id={`section-${id}`} className="flex items-center gap-2 text-sm font-semibold text-foreground mb-3">
-        <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
+        <Icon className="w-4 h-4 text-primary-text" aria-hidden="true" />
         {title}
       </h3>
       <div className="border border-border rounded-lg p-4 space-y-3">

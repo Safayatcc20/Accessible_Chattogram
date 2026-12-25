@@ -60,7 +60,7 @@ export default function About() {
           ].map(({ Icon, title, desc }) => (
             <div key={title} className="border border-border rounded-lg p-4">
               <div className="flex items-center gap-2 mb-3">
-                <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
+                <Icon className="w-4 h-4 text-primary-text" aria-hidden="true" />
                 <h3 className="text-sm font-semibold text-foreground">{title}</h3>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>

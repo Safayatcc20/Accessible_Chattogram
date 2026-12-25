@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { SlidersHorizontal, List, Map, X, AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { AccessibilityMap } from '@/components/map/AccessibilityMap'
@@ -35,9 +36,9 @@ export default function Explore() {
   const [mobilePanel, setMobilePanel] = useState<MobilePanel>('map')
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false)
 
-  // Fix 6: ref for focus management on filter drawer
+  // Keep initial focus on the filter drawer's existing close button.
   const filterDrawerCloseRef = useRef<HTMLButtonElement>(null)
-  const filterOpenButtonRef = useRef<HTMLButtonElement>(null)
+  const desktopViewToggleRef = useRef<HTMLButtonElement>(null)
 
   // Fix 4: also capture isError
   const { data: places, isLoading, isError } = usePlaces(filters)
@@ -65,37 +66,20 @@ export default function Explore() {
     else setSearchParams({})
   }
 
-  // Fix 6: Escape key closes filter drawer, focus returns to trigger button
-  const openFilterDrawer = useCallback(() => {
-    setFilterDrawerOpen(true)
-  }, [])
-
-  const closeFilterDrawer = useCallback(() => {
-    setFilterDrawerOpen(false)
-    // Return focus to the button that opened the drawer
-    setTimeout(() => filterOpenButtonRef.current?.focus(), 0)
-  }, [])
-
-  // Fix 6: Escape key handler on drawer
+  // Close the mobile modal if the viewport crosses into the desktop layout.
   useEffect(() => {
-    if (!filterDrawerOpen) return
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeFilterDrawer()
+    const desktopBreakpoint = window.matchMedia('(min-width: 1024px)')
+    const closeDrawerOnDesktop = () => {
+      if (desktopBreakpoint.matches) setFilterDrawerOpen(false)
     }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [filterDrawerOpen, closeFilterDrawer])
-
-  // Fix 6: Move focus into drawer when it opens
-  useEffect(() => {
-    if (filterDrawerOpen) {
-      setTimeout(() => filterDrawerCloseRef.current?.focus(), 0)
-    }
-  }, [filterDrawerOpen])
+    desktopBreakpoint.addEventListener('change', closeDrawerOnDesktop)
+    return () => desktopBreakpoint.removeEventListener('change', closeDrawerOnDesktop)
+  }, [])
 
   return (
     // Fix 11: 100dvh accounts for mobile browser address bar
-    <div className="h-[calc(100dvh-4rem)] flex flex-col" id="main-content">
+    <main id="main-content" className="h-[calc(100dvh-4rem)] flex flex-col">
+      <h1 className="sr-only">Explore places in Chattogram</h1>
       {/* Toolbar */}
       <div className="border-b border-border bg-background px-4 py-3 flex flex-wrap items-center gap-3 shrink-0">
         <div className="relative flex-1 min-w-48">
@@ -119,28 +103,53 @@ export default function Explore() {
 
         {/* Mobile: Filter + Map/List toggle */}
         <div className="flex items-center gap-2 lg:hidden">
-          <Button
-            ref={filterOpenButtonRef}
-            variant="outline"
-            size="sm"
-            className="gap-1.5 h-9"
-            onClick={openFilterDrawer}
-            aria-haspopup="dialog"
-            aria-expanded={filterDrawerOpen}
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-            Filters
-          </Button>
+          <Dialog open={filterDrawerOpen} onOpenChange={setFilterDrawerOpen}>
+            <DialogTrigger asChild>
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1.5 h-9"
+                aria-expanded={filterDrawerOpen}
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                Filters
+              </Button>
+            </DialogTrigger>
+            <DialogContent
+              overlayClassName="bg-black/40"
+              showCloseButton={false}
+              onOpenAutoFocus={event => {
+                event.preventDefault()
+                filterDrawerCloseRef.current?.focus()
+              }}
+              onCloseAutoFocus={event => {
+                if (window.matchMedia('(min-width: 1024px)').matches) {
+                  event.preventDefault()
+                  desktopViewToggleRef.current?.focus()
+                }
+              }}
+              className="!fixed !inset-x-0 !bottom-0 !left-0 !right-0 !top-auto !max-h-[85vh] !w-full !max-w-none !translate-x-0 !translate-y-0 !gap-0 !overflow-hidden !rounded-t-xl !border-0 !p-0 !shadow-none !flex !flex-col sm:!rounded-t-xl sm:!rounded-b-none"
+            >
+              <DialogTitle className="sr-only">Filters</DialogTitle>
+              <FilterPanel
+                filters={filters}
+                onChange={setFilters}
+                onClose={() => setFilterDrawerOpen(false)}
+                resultCount={filtered.length}
+                titleId="filter-drawer-title"
+                closeRef={filterDrawerCloseRef}
+              />
+            </DialogContent>
+          </Dialog>
 
-          {/* Fix 8: role="radiogroup" for mutually exclusive panel toggle */}
+          {/* Mutually exclusive view buttons */}
           <div
-            role="radiogroup"
+            role="group"
             aria-label="View panel"
             className="flex border border-border rounded-md overflow-hidden"
           >
             <Button
-              role="radio"
-              aria-checked={mobilePanel === 'map'}
+              aria-pressed={mobilePanel === 'map'}
               variant={mobilePanel === 'map' ? 'secondary' : 'ghost'}
               size="sm"
               className="h-9 rounded-none px-3"
@@ -151,8 +160,7 @@ export default function Explore() {
             </Button>
             {/* Fix 1: was setMobilePanel('filters'), now 'list' */}
             <Button
-              role="radio"
-              aria-checked={mobilePanel === 'list'}
+              aria-pressed={mobilePanel === 'list'}
               variant={mobilePanel === 'list' ? 'secondary' : 'ghost'}
               size="sm"
               className="h-9 rounded-none px-3 border-l border-border"
@@ -164,7 +172,7 @@ export default function Explore() {
           </div>
         </div>
 
-        {/* Desktop: View mode — Fix 8: role="radiogroup" */}
+        {/* Desktop: view mode buttons */}
         <div className="hidden lg:flex items-center gap-2">
           {/* Fix 7: aria-live region for result count */}
           <span
@@ -175,15 +183,15 @@ export default function Explore() {
             {isLoading ? 'Loading…' : `${filtered.length} places`}
           </span>
           <div
-            role="radiogroup"
+            role="group"
             aria-label="Map view mode"
             className="flex border border-border rounded-md overflow-hidden"
           >
             {([['split', 'Split view'], ['map', 'Map only'], ['list', 'List only']] as [ViewMode, string][]).map(([mode, label]) => (
               <Button
                 key={mode}
-                role="radio"
-                aria-checked={viewMode === mode}
+                ref={mode === 'split' ? desktopViewToggleRef : undefined}
+                aria-pressed={viewMode === mode}
                 variant={viewMode === mode ? 'secondary' : 'ghost'}
                 size="sm"
                 className="h-8 rounded-none px-3 text-xs border-l border-border first:border-l-0"
@@ -307,31 +315,6 @@ export default function Explore() {
         </div>
       </div>
 
-      {/* Fix 6: Mobile filter drawer with dialog role, aria-modal, focus management */}
-      {filterDrawerOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="filter-drawer-title"
-          className="fixed inset-0 z-50 lg:hidden"
-        >
-          <div
-            className="absolute inset-0 bg-black/40"
-            onClick={closeFilterDrawer}
-            aria-hidden="true"
-          />
-          <div className="absolute bottom-0 left-0 right-0 bg-background rounded-t-xl max-h-[85vh] overflow-hidden flex flex-col">
-            <FilterPanel
-              filters={filters}
-              onChange={setFilters}
-              onClose={closeFilterDrawer}
-              resultCount={filtered.length}
-              titleId="filter-drawer-title"
-              closeRef={filterDrawerCloseRef}
-            />
-          </div>
-        </div>
-      )}
-    </div>
+    </main>
   )
 }
